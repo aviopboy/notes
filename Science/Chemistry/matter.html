@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Is Matter Around Us Pure? | Class 9 Chemistry</title>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --chem: #312e81;
+    --chem-mid: #4338ca;
+    --chem-light: #e0e7ff;
+    --chem-pale: #f5f3ff;
+    --orange: #9a3412;
+    --orange-light: #fff7ed;
+    --teal: #0f766e;
+    --teal-light: #ccfbf1;
+    --red: #991b1b;
+    --red-light: #fef2f2;
+    --gold: #92400e;
+    --gold-light: #fffbeb;
+    --ink: #111827;
+    --ink-mid: #1f2937;
+    --ink-soft: #6b7280;
+    --paper: #fefefe;
+    --rule: #e5e7eb;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Josefin Sans', sans-serif;
+    background: #1e1b4b;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 30px 16px 60px;
+  }
+  .page {
+    max-width: 840px;
+    margin: 0 auto;
+    background: var(--paper);
+    border-radius: 3px;
+    box-shadow: 0 8px 60px rgba(0,0,0,0.5);
+    overflow: hidden;
+  }
+
+  .header {
+    background: var(--chem);
+    padding: 40px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '⚗';
+    position: absolute;
+    right: 36px; top: 16px;
+    font-size: 90px;
+    opacity: 0.07;
+    filter: grayscale(1);
+  }
+  .header .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: #a5b4fc;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.12;
+    margin-bottom: 6px;
+    letter-spacing: 0.01em;
+  }
+  .header .sub {
+    font-size: 13px;
+    color: #a5b4fc;
+    font-weight: 300;
+    margin-bottom: 18px;
+    letter-spacing: 0.04em;
+  }
+  .header .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #c7d2fe;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 3px 10px; border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  .content { padding: 0 48px 60px; }
+
+  h2 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--chem);
+    margin: 34px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--chem-light);
+    display: flex; align-items: center; gap: 10px;
+    letter-spacing: 0.04em;
+  }
+  h2 .n {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    background: var(--chem);
+    color: white;
+    padding: 2px 7px; border-radius: 2px;
+    font-weight: 400; letter-spacing: 0.05em;
+  }
+  h3 {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-mid);
+    margin: 18px 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  p { font-size: 14px; line-height: 1.85; color: var(--ink-mid); margin-bottom: 10px; font-family: 'Crimson Pro', serif; font-size: 15px; }
+
+  .def-box {
+    background: var(--chem-pale);
+    border-left: 4px solid var(--chem-mid);
+    padding: 14px 20px;
+    margin: 14px 0;
+    border-radius: 0 6px 6px 0;
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--chem);
+    line-height: 1.7;
+  }
+  .def-box strong { font-style: normal; font-weight: 700; }
+
+  .remember {
+    background: var(--gold-light);
+    border: 1.5px solid #fcd34d;
+    border-radius: 6px;
+    padding: 11px 16px;
+    font-size: 13px;
+    color: var(--gold);
+    line-height: 1.7;
+    margin: 14px 0;
+    font-family: 'Josefin Sans', sans-serif;
+  }
+  .remember::before {
+    content: '★ REMEMBER:  ';
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+
+  ul { list-style: none; padding: 0; margin: 10px 0; }
+  ul li {
+    font-size: 14px;
+    line-height: 1.82;
+    color: var(--ink-mid);
+    padding-left: 22px;
+    position: relative;
+    margin-bottom: 2px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 15px;
+  }
+  ul li::before {
+    content: '◆';
+    position: absolute; left: 0;
+    color: var(--chem-mid);
+    font-size: 8px; top: 6px;
+  }
+
+  /* Classification flowchart */
+  .flow {
+    margin: 20px 0;
+    overflow-x: auto;
+  }
+  .flow-inner {
+    min-width: 560px;
+  }
+  .flow-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0;
+    position: relative;
+    margin-bottom: 0;
+  }
+  .flow-box {
+    background: var(--chem);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-align: center;
+    white-space: nowrap;
+    font-family: 'Josefin Sans', sans-serif;
+  }
+  .flow-box.mix { background: var(--teal); }
+  .flow-box.pure { background: #be185d; }
+  .flow-box.elem { background: var(--orange); }
+  .flow-box.comp { background: #7c3aed; }
+  .flow-box.homo { background: var(--chem-mid); }
+  .flow-box.hete { background: #0891b2; }
+  .flow-arrows {
+    display: flex;
+    justify-content: center;
+    gap: 120px;
+    padding: 6px 0 0;
+    font-size: 18px;
+    color: #9ca3af;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .flow-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-soft);
+    text-align: center;
+    margin-top: 2px;
+    letter-spacing: 0.06em;
+  }
+  .flow-children {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 8px;
+  }
+  .flow-child-wrap { text-align: center; }
+
+  /* big tree using SVG */
+  .tree-svg { width: 100%; max-width: 600px; display: block; margin: 16px auto; }
+
+  table {
+    width: 100%; border-collapse: collapse;
+    margin: 14px 0; font-size: 13.5px;
+  }
+  thead tr { background: var(--chem); color: white; }
+  thead th {
+    padding: 10px 14px; text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.06em; font-weight: 600;
+  }
+  tbody tr:nth-child(even) { background: var(--chem-pale); }
+  tbody tr:nth-child(odd) { background: white; }
+  tbody td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-mid);
+    vertical-align: top;
+    line-height: 1.55;
+    font-family: 'Crimson Pro', serif;
+    font-size: 14.5px;
+  }
+  tbody td:first-child { font-weight: 700; font-family: 'Josefin Sans', sans-serif; font-size: 13px; color: var(--chem); }
+
+  .method-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .method-card {
+    border: 1.5px solid var(--rule);
+    border-radius: 8px;
+    padding: 14px 14px;
+    background: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .method-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .method-card.c1::before { background: var(--chem-mid); }
+  .method-card.c2::before { background: var(--teal); }
+  .method-card.c3::before { background: #be185d; }
+  .method-card.c4::before { background: var(--orange); }
+  .method-card.c5::before { background: #7c3aed; }
+  .method-card.c6::before { background: #0891b2; }
+  .method-card .mname {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 700; font-size: 14px;
+    color: var(--ink); margin-bottom: 4px;
+  }
+  .method-card .mused {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--ink-soft);
+    margin-bottom: 6px; letter-spacing: 0.04em;
+  }
+  .method-card .mdesc {
+    font-family: 'Crimson Pro', serif;
+    font-size: 13.5px; color: var(--ink-mid); line-height: 1.6;
+  }
+
+  .qa-section {
+    background: var(--chem-pale);
+    border-radius: 8px;
+    padding: 20px 22px;
+    margin: 20px 0;
+    border: 1px solid #c7d2fe;
+  }
+  .qa-section h3 { color: var(--chem); margin-top: 0; margin-bottom: 12px; }
+  .qa-section ol { padding-left: 20px; margin: 0; }
+  .qa-section ol li {
+    font-size: 14px; line-height: 1.85;
+    color: var(--chem); margin-bottom: 3px;
+    font-family: 'Crimson Pro', serif;
+  }
+
+  .divider {
+    text-align: center; margin: 26px 0;
+    color: var(--ink-soft);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.15em;
+    position: relative;
+  }
+  .divider::before, .divider::after {
+    content: ''; position: absolute;
+    top: 50%; width: 40%; height: 1px;
+    background: var(--rule);
+  }
+  .divider::before { left: 0; }
+  .divider::after { right: 0; }
+
+  .note-box {
+    background: var(--teal-light);
+    border-left: 4px solid var(--teal);
+    padding: 12px 18px; margin: 14px 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 13.5px; color: var(--teal);
+    line-height: 1.7;
+    font-family: 'Crimson Pro', serif;
+  }
+  .note-box strong {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.08em;
+    display: block; margin-bottom: 4px;
+    color: var(--teal);
+    font-style: normal;
+  }
+
+  .footer {
+    margin-top: 40px; padding: 16px 0 0;
+    border-top: 2px solid var(--rule);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--ink-soft);
+    letter-spacing: 0.05em;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--chem-light);
+    color: var(--chem);
+    font-size: 10px; font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 2px 8px; border-radius: 2px;
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 600px) {
+    .content { padding: 0 20px 40px; }
+    .header { padding: 28px 20px; }
+    .header h1 { font-size: 24px; }
+    .method-grid { grid-template-columns: 1fr; }
+  }
+  @media print { body { background: white; padding: 0; } .page { box-shadow: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="label">Class IX · Chemistry · Chapter 2</div>
+    <h1>Is Matter Around<br>Us Pure?</h1>
+    <div class="sub">Comprehensive Notes · NCERT Based · CBSE Class IX</div>
+    <div class="chips">
+      <span class="chip">Chapter 2</span>
+      <span class="chip">Chemistry</span>
+      <span class="chip">CBSE Class IX</span>
+      <span class="chip">Matter &amp; Mixtures</span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <h2><span class="n">01</span> Pure Substance vs Mixture</h2>
+
+    <div class="def-box">
+      <strong>Pure Substance:</strong> A substance that consists of only one kind of particle (atoms or molecules) and has a definite set of properties. Examples: gold, water, oxygen, common salt.
+    </div>
+
+    <div class="def-box">
+      <strong>Mixture:</strong> A combination of two or more substances in which the substances retain their individual properties and can be separated by physical means. Examples: air, sea water, alloys, lemonade.
+    </div>
+
+    <div class="remember">All matter is either a pure substance or a mixture. Pure substances have a fixed composition; mixtures do not.</div>
+
+    <!-- Classification Tree SVG -->
+    <svg class="tree-svg" viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+      <rect width="600" height="280" fill="#f5f3ff" rx="10"/>
+      <text x="300" y="20" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#6b7280" letter-spacing="2">CLASSIFICATION OF MATTER</text>
+
+      <!-- Matter box -->
+      <rect x="220" y="30" width="160" height="36" rx="4" fill="#312e81"/>
+      <text x="300" y="53" text-anchor="middle" font-family="Josefin Sans,sans-serif" font-size="14" font-weight="700" fill="white">MATTER</text>
+
+      <!-- Lines from Matter -->
+      <line x1="220" y1="48" x2="140" y2="100" stroke="#9ca3af" stroke-width="1.5"/>
+      <line x1="380" y1="48" x2="460" y2="100" stroke="#9ca3af" stroke-width="1.5"/>
+      <text x="153" y="92" font-family="JetBrains Mono,monospace" font-size="9" fill="#6b7280">Pure</text>
+      <text x="430" y="92" font-family="JetBrains Mono,monospace" font-size="9" fill="#6b7280">Mixture</text>
+
+      <!-- Pure Substance -->
+      <rect x="60" y="100" width="160" height="36" rx="4" fill="#be185d"/>
+      <text x="140" y="123" text-anchor="middle" font-family="Josefin Sans,sans-serif" font-size="13" font-weight="700" fill="white">Pure Substance</text>
+
+      <!-- Mixture -->
+      <rect x="380" y="100" width="160" height="36" rx="4" fill="#0f766e"/>
+      <text x="460" y="123" text-anchor="middle" font-family="Josefin Sans,sans-serif" font-size="13" font-weight="700" fill="white">Mixture</text>
+
+      <!-- Lines from Pure -->
+      <line x1="100" y1="136" x2="80" y2="188" stroke="#9ca3af" stroke-width="1.5"/>
+      <line x1="180" y1="136" x2="200" y2="188" stroke="#9ca3af" stroke-width="1.5"/>
+
+      <!-- Lines from Mixture -->
+      <line x1="420" y1="136" x2="400" y2="188" stroke="#9ca3af" stroke-width="1.5"/>
+      <line x1="500" y1="136" x2="520" y2="188" stroke="#9ca3af" stroke-width="1.5"/>
+
+      <!-- Element -->
+      <rect x="30" y="188" width="110" height="36" rx="4" fill="#9a3412"/>
+      <text x="85" y="211" text-anchor="middle" font-family="Josefin Sans,sans-serif" font-size="12" font-weight="700" fill="white">Element</text>
+
+      <!-- Compound -->
+      <rect x="148" y="188" width="110" height="36" rx="4" fill="#7c3aed"/>
+      <text x="203" y="211" text-anchor="middle" font-family="Josefin Sans,sans-serif" font-size="12" font-weight="700" fill="white">Compound</text>
+
+      <!-- Homogeneous -->
+      <rect x="338" y="188" width="115" height="36" rx="4" fill="#4338ca"/>
+      <text x="395" y="207" text-anchor="middle" font-family="Josefin Sans,sans-serif" font-size="11" font-weight="700" fill="white">Homogeneous</text>
+      <text x="395" y="220" text-anchor="middle" font-family="Josefin Sans,sans-serif" font-size="10" fill="#c7d2fe">(Solution)</text>
+
+      <!-- Heterogeneous -->
+      <rect x="462" y="188" width="115" height="36" rx="4" fill="#0891b2"/>
+      <text x="519" y="207" text-anchor="middle" font-family="Josefin Sans,sans-serif" font-size="11" font-weight="700" fill="white">Heterogeneous</text>
+      <text x="519" y="220" text-anchor="middle" font-family="Josefin Sans,sans-serif" font-size="10" fill="#bae6fd">(Suspension)</text>
+
+      <!-- Examples row -->
+      <text x="85" y="248" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#6b7280">H, He, Fe, O₂</text>
+      <text x="203" y="248" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#6b7280">H₂O, NaCl, CO₂</text>
+      <text x="395" y="248" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#6b7280">Salt water, air</text>
+      <text x="519" y="248" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#6b7280">Sand+water, fog</text>
+    </svg>
+
+    <div class="divider">§</div>
+
+    <h2><span class="n">02</span> Types of Mixtures</h2>
+
+    <table>
+      <thead>
+        <tr><th>Property</th><th>Homogeneous Mixture (Solution)</th><th>Heterogeneous Mixture</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Composition</td><td>Uniform throughout</td><td>Non-uniform; varies</td></tr>
+        <tr><td>Appearance</td><td>Single phase; looks same</td><td>Multiple phases visible</td></tr>
+        <tr><td>Particle size</td><td>Very small (&lt; 1 nm)</td><td>Larger, often visible</td></tr>
+        <tr><td>Can be filtered?</td><td>No (particles too small)</td><td>Yes (suspension)</td></tr>
+        <tr><td>Examples</td><td>Salt in water, air, alloys, vinegar</td><td>Sand + water, oil + water, soil</td></tr>
+        <tr><td>Sub-types</td><td>Solution (true), Colloid</td><td>Suspension</td></tr>
+      </tbody>
+    </table>
+
+    <div class="divider">§</div>
+
+    <h2><span class="n">03</span> Solutions</h2>
+
+    <div class="def-box">
+      A <strong>solution</strong> is a homogeneous mixture of two or more substances. The substance present in smaller amount is the <strong>solute</strong>, and the substance present in larger amount is the <strong>solvent</strong>.
+    </div>
+
+    <h3>Properties of a Solution</h3>
+    <ul>
+      <li>A solution is a <strong>homogeneous mixture</strong>.</li>
+      <li>Particles of solute are less than <strong>1 nm</strong> in diameter — not visible to naked eye.</li>
+      <li>Particles do <strong>not scatter light</strong> (no Tyndall effect).</li>
+      <li>Solute particles <strong>cannot be filtered</strong> and do not settle.</li>
+      <li>The composition of a solution is expressed as <strong>concentration</strong>.</li>
+    </ul>
+
+    <h3>Concentration of a Solution</h3>
+    <table>
+      <thead>
+        <tr><th>Formula</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Mass by mass %</td><td>(Mass of solute ÷ Mass of solution) × 100</td></tr>
+        <tr><td>Mass by volume %</td><td>(Mass of solute ÷ Volume of solution) × 100</td></tr>
+        <tr><td>Volume by volume %</td><td>(Volume of solute ÷ Volume of solution) × 100</td></tr>
+      </tbody>
+    </table>
+
+    <div class="remember">Concentrated solution has MORE solute dissolved; Dilute solution has LESS solute. A saturated solution is one in which no more solute can be dissolved at a given temperature.</div>
+
+    <div class="divider">§</div>
+
+    <h2><span class="n">04</span> Suspension and Colloid</h2>
+
+    <table>
+      <thead>
+        <tr><th>Property</th><th>Solution</th><th>Colloid</th><th>Suspension</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Particle size</td><td>&lt; 1 nm</td><td>1 nm – 1000 nm</td><td>&gt; 1000 nm</td></tr>
+        <tr><td>Visibility</td><td>Not visible</td><td>Not visible (but scatter light)</td><td>Visible to naked eye</td></tr>
+        <tr><td>Tyndall effect</td><td>Absent</td><td>Present ✓</td><td>Present ✓</td></tr>
+        <tr><td>Filterable?</td><td>No</td><td>No (passes through filter paper)</td><td>Yes (ordinary filter)</td></tr>
+        <tr><td>Settles on standing?</td><td>No</td><td>No (stable)</td><td>Yes (unstable)</td></tr>
+        <tr><td>Examples</td><td>Salt water, sugar in tea</td><td>Milk, blood, fog, smoke</td><td>Muddy water, chalk + water</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note-box">
+      <strong>TYNDALL EFFECT</strong>
+      The scattering of a beam of light by colloidal particles is called the Tyndall effect. It can be seen when sunlight passes through canopy of trees in a forest, or when a torch is shone through fog/smoke. Discovered by John Tyndall.
+    </div>
+
+    <div class="divider">§</div>
+
+    <h2><span class="n">05</span> Pure Substances — Elements &amp; Compounds</h2>
+
+    <table>
+      <thead>
+        <tr><th>Property</th><th>Element</th><th>Compound</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Definition</td><td>Simplest pure substance; made of one kind of atom</td><td>Made of two or more elements chemically combined in fixed ratio</td></tr>
+        <tr><td>Can be broken down?</td><td>No — cannot be split by chemical/physical methods</td><td>Yes — by chemical methods only</td></tr>
+        <tr><td>Properties</td><td>Same as constituent atoms</td><td>Completely different from constituent elements</td></tr>
+        <tr><td>Types</td><td>Metals, non-metals, metalloids</td><td>Organic, inorganic</td></tr>
+        <tr><td>Examples</td><td>Iron (Fe), Gold (Au), Oxygen (O₂), Carbon (C)</td><td>Water (H₂O), Salt (NaCl), CO₂, HCl</td></tr>
+        <tr><td>Formula</td><td>Single element symbol</td><td>Two or more element symbols</td></tr>
+      </tbody>
+    </table>
+
+    <div class="remember">In a compound, the constituent elements are present in a fixed ratio by mass and cannot be separated by physical means — only by chemical reactions.</div>
+
+    <div class="divider">§</div>
+
+    <h2><span class="n">06</span> Separation Techniques</h2>
+
+    <div class="method-grid">
+      <div class="method-card c1">
+        <div class="mname">Evaporation</div>
+        <div class="mused">USED FOR → Solute from solution</div>
+        <div class="mdesc">The volatile component (solvent) is evaporated by heating, leaving behind the non-volatile solute. Example: getting salt from sea water.</div>
+      </div>
+
+      <div class="method-card c2">
+        <div class="mname">Filtration</div>
+        <div class="mused">USED FOR → Insoluble solid from liquid</div>
+        <div class="mdesc">Mixture is passed through filter paper. Insoluble particles are retained; liquid passes through as filtrate. Example: separating chalk from water.</div>
+      </div>
+
+      <div class="method-card c3">
+        <div class="mname">Distillation</div>
+        <div class="mused">USED FOR → Miscible liquids with different boiling points</div>
+        <div class="mdesc">Liquid is heated to its boiling point, vapour is collected and cooled (condensed). Used to get pure water from salt water. Simple distillation for large boiling point difference.</div>
+      </div>
+
+      <div class="method-card c4">
+        <div class="mname">Fractional Distillation</div>
+        <div class="mused">USED FOR → Liquids with close boiling points</div>
+        <div class="mdesc">A fractionating column is used when boiling points are close (within 25°C). Example: separating components of air (N₂, O₂, Ar) or crude oil refining.</div>
+      </div>
+
+      <div class="method-card c5">
+        <div class="mname">Chromatography</div>
+        <div class="mused">USED FOR → Coloured substances, pigments, dyes</div>
+        <div class="mdesc">Based on different rates of adsorption of components on a surface. Used to separate pigments from a mixture, to find drug content in blood. Example: separating ink colours.</div>
+      </div>
+
+      <div class="method-card c6">
+        <div class="mname">Centrifugation</div>
+        <div class="mused">USED FOR → Heavy insoluble particles from liquid</div>
+        <div class="mdesc">Rapid spinning separates particles based on density. Denser particles settle to the bottom. Used in dairies (separating cream from milk), diagnostic labs (blood analysis).</div>
+      </div>
+    </div>
+
+    <h3>Other Techniques</h3>
+    <ul>
+      <li><strong>Sublimation</strong>: Separating substances that sublime (e.g., ammonium chloride, iodine, camphor) from non-sublimable impurities.</li>
+      <li><strong>Using separating funnel</strong>: For immiscible liquids (oil and water). Denser liquid settles below, can be drained separately.</li>
+      <li><strong>Magnetic separation</strong>: Separating magnetic materials (iron) from non-magnetic ones (sulphur).</li>
+      <li><strong>Crystallisation</strong>: Pure crystals of a substance obtained from its saturated solution on slow cooling. Gives purer product than evaporation. Example: purifying copper sulphate crystals.</li>
+    </ul>
+
+    <div class="note-box">
+      <strong>WHICH METHOD TO USE?</strong>
+      Evaporation → salt from water. Distillation → pure water or alcohol from water. Chromatography → separating dyes/inks. Centrifugation → cream from milk. Sublimation → camphor from sand. Separating funnel → oil from water. Fractional distillation → air, petroleum. Crystallisation → pure copper sulphate/alum.
+    </div>
+
+    <div class="divider">§</div>
+
+    <h2><span class="n">07</span> Difference: Mixture vs Compound</h2>
+    <table>
+      <thead>
+        <tr><th>Property</th><th>Mixture</th><th>Compound</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Composition</td><td>No fixed ratio; variable</td><td>Fixed ratio by mass</td></tr>
+        <tr><td>Properties</td><td>Mixture of properties of constituents</td><td>Entirely new properties</td></tr>
+        <tr><td>Separation</td><td>By physical methods</td><td>Only by chemical methods</td></tr>
+        <tr><td>Energy change</td><td>No energy change during mixing</td><td>Energy is released or absorbed</td></tr>
+        <tr><td>Examples</td><td>Air, sea water, alloys, lemonade</td><td>Water, salt, sugar, CO₂</td></tr>
+        <tr><td>Melting/Boiling point</td><td>No fixed M.P. or B.P.</td><td>Sharp, fixed M.P. and B.P.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="divider">§</div>
+
+    <h2><span class="n">08</span> Key Terms Glossary</h2>
+    <table>
+      <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+      <tbody>
+        <tr><td>Solute</td><td>The substance that is dissolved (present in smaller quantity)</td></tr>
+        <tr><td>Solvent</td><td>The substance that dissolves the solute (present in larger quantity)</td></tr>
+        <tr><td>Saturated solution</td><td>Solution that cannot dissolve more solute at a given temperature</td></tr>
+        <tr><td>Miscible liquids</td><td>Liquids that mix completely with each other (e.g., alcohol + water)</td></tr>
+        <tr><td>Immiscible liquids</td><td>Liquids that do not mix (e.g., oil + water)</td></tr>
+        <tr><td>Tyndall effect</td><td>Scattering of light by colloidal particles</td></tr>
+        <tr><td>Sublimation</td><td>Direct change from solid to gas without becoming liquid</td></tr>
+        <tr><td>Crystallisation</td><td>Process of obtaining pure crystals from a saturated solution</td></tr>
+        <tr><td>Colloid</td><td>Mixture with particle size between 1–1000 nm; appears homogeneous</td></tr>
+        <tr><td>Alloy</td><td>A homogeneous mixture of two or more metals (e.g., brass = Cu + Zn)</td></tr>
+        <tr><td>Dispersed phase</td><td>The substance spread throughout in a colloid</td></tr>
+        <tr><td>Dispersion medium</td><td>The substance in which dispersed phase is spread</td></tr>
+      </tbody>
+    </table>
+
+    <div class="divider">§</div>
+
+    <div class="qa-section">
+      <h3>IMPORTANT QUESTIONS (For Exam Preparation)</h3>
+      <ol>
+        <li>What is the difference between a pure substance and a mixture?</li>
+        <li>Distinguish between homogeneous and heterogeneous mixtures with examples.</li>
+        <li>Define a solution. What are solute and solvent?</li>
+        <li>What is the Tyndall effect? In which type of mixture does it occur?</li>
+        <li>Differentiate between solution, colloid, and suspension (tabular form).</li>
+        <li>What is the difference between an element and a compound?</li>
+        <li>Explain the process of crystallisation with a suitable example.</li>
+        <li>Why cannot we use evaporation to separate a mixture of two liquids?</li>
+        <li>How would you separate a mixture of oil and water? Name the process.</li>
+        <li>What is fractional distillation? Where is it used in industry?</li>
+        <li>How does chromatography work? Give one practical application.</li>
+        <li>Compare a mixture with a compound based on composition, properties, and separation methods.</li>
+        <li>What is a saturated solution? How can you make an unsaturated solution saturated?</li>
+        <li>Name any three colloids found in daily life and identify the dispersed phase and dispersion medium in each.</li>
+      </ol>
+    </div>
+
+    <div class="footer">
+      <span>Chapter 2 · Is Matter Around Us Pure?</span>
+      <span class="tag">More Coming Soon!</span>
+      <span>Made by Avi</span>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

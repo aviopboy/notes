@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Determiners | Class 9 English Grammar</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --acc:#7c2d12;--acc-mid:#c2410c;--acc-light:#fff7ed;--acc-pale:#fffbf5;--amber:#b45309;--amber-light:#fef3c7;--blue:#1e40af;--blue-light:#eff6ff;--green:#166534;--green-light:#dcfce7;--purple:#5b21b6;--purple-light:#f5f3ff;--ink:#1a1a1a;--ink-mid:#3d3d3d;--ink-soft:#6b6b6b;--paper:#fffdf8;--rule:#fed7aa; }
+  * { margin:0;padding:0;box-sizing:border-box; }
+  body { font-family:'DM Sans',sans-serif;background:#e8ddd4;color:var(--ink);min-height:100vh;padding:30px 16px 60px; }
+  .page { max-width:820px;margin:0 auto;background:var(--paper);border-radius:4px;box-shadow:0 4px 40px rgba(0,0,0,0.18),0 1px 4px rgba(0,0,0,0.1);overflow:hidden;position:relative; }
+  .page::before { content:'';position:absolute;top:0;left:0;right:0;bottom:0;background-image:repeating-linear-gradient(transparent,transparent 31px,#fed7aa 31px,#fed7aa 32px);pointer-events:none;z-index:0;opacity:0.3; }
+  .page::after { content:'';position:absolute;top:0;left:72px;bottom:0;width:1.5px;background:rgba(200,100,100,0.3);pointer-events:none;z-index:1; }
+  .content { position:relative;z-index:2;padding:0 40px 60px 88px; }
+  .header { background:linear-gradient(135deg,#7c2d12 0%,#431407 100%);padding:36px 40px 36px 88px;position:relative;z-index:2; }
+  .header .label { font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.2em;color:#fdba74;text-transform:uppercase;margin-bottom:8px; }
+  .header h1 { font-family:'Lora',serif;font-size:34px;font-weight:700;color:#fff;line-height:1.15;margin-bottom:4px; }
+  .header .subtitle { font-size:14px;color:#fcd9b5;font-weight:300;margin-bottom:16px; }
+  .header .meta { display:flex;gap:20px;flex-wrap:wrap; }
+  .header .meta span { font-family:'Space Mono',monospace;font-size:11px;color:#fdba74;background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:2px;border:1px solid rgba(255,255,255,0.15); }
+  h2 { font-family:'Lora',serif;font-size:18px;font-weight:700;color:var(--acc);margin:32px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--acc-light);display:flex;align-items:center;gap:8px; }
+  h2 .num { font-family:'Space Mono',monospace;font-size:11px;background:var(--acc);color:white;padding:2px 7px;border-radius:2px;font-weight:400; }
+  h3 { font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;color:var(--ink-mid);margin:18px 0 8px;text-transform:uppercase;letter-spacing:0.08em; }
+  p { font-size:14px;line-height:1.85;color:var(--ink-mid);margin-bottom:10px; }
+  .def-box { background:var(--acc-light);border-left:4px solid var(--acc-mid);border-radius:0 6px 6px 0;padding:14px 18px;margin:16px 0;font-family:'Lora',serif;font-style:italic;font-size:14px;color:var(--acc);line-height:1.75; }
+  .def-box strong { font-style:normal;font-weight:700; }
+  .remember { background:var(--amber-light);border:1.5px solid #f59e0b;border-radius:6px;padding:12px 16px;margin:14px 0;font-size:13px;line-height:1.7;color:var(--amber); }
+  .remember::before { content:'\2605 Remember: ';font-weight:700;font-family:'Space Mono',monospace;font-size:11px; }
+  .example { background:var(--green-light);border:1.5px solid #86efac;border-radius:6px;padding:12px 16px;margin:12px 0;font-size:13px;line-height:1.75;color:var(--green); }
+  .example::before { content:'eg. ';font-weight:700;font-family:'Space Mono',monospace;font-size:11px; }
+  table { width:100%;border-collapse:collapse;margin:16px 0;font-size:13px; }
+  thead tr { background:var(--acc);color:white; }
+  thead th { padding:10px 14px;text-align:left;font-weight:600;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.05em; }
+  tbody tr:nth-child(even) { background:var(--acc-pale); }
+  tbody tr:nth-child(odd) { background:white; }
+  tbody td { padding:9px 14px;border-bottom:1px solid var(--rule);line-height:1.5;color:var(--ink-mid);vertical-align:top; }
+  tbody td:first-child { font-weight:600;color:var(--acc); }
+  .dg { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0; }
+  .dc { border:1.5px solid var(--rule);border-radius:8px;padding:12px 14px;background:white;position:relative;overflow:hidden; }
+  .dc::before { content:'';position:absolute;top:0;left:0;right:0;height:3px; }
+  .dc.orange::before{background:#ea580c;} .dc.blue::before{background:#3b82f6;} .dc.green::before{background:#16a34a;} .dc.purple::before{background:#7c3aed;} .dc.teal::before{background:#0d9488;} .dc.amber::before{background:#d97706;} .dc.red::before{background:#dc2626;} .dc.pink::before{background:#db2777;}
+  .dc .dn { font-family:'Lora',serif;font-weight:700;font-size:13.5px;color:var(--ink);margin-bottom:4px; }
+  .dc .da { font-size:11px;color:var(--ink-soft);font-style:italic;margin-bottom:5px;font-family:'Space Mono',monospace; }
+  .dc .df { font-size:12.5px;color:var(--ink-mid);line-height:1.6; }
+  .dc .dex { font-size:12px;color:var(--green);margin-top:5px;font-style:italic; }
+  ul { padding-left:0;list-style:none;margin:10px 0; }
+  ul li { font-size:14px;line-height:1.8;color:var(--ink-mid);padding-left:20px;position:relative;margin-bottom:2px; }
+  ul li::before { content:'\2192';position:absolute;left:0;color:var(--acc-mid);font-weight:700; }
+  .qa-section { background:var(--blue-light);border-radius:8px;padding:18px 20px;margin:18px 0;border:1px solid #bfdbfe; }
+  .qa-section h3 { color:var(--blue);margin-top:0;margin-bottom:12px;font-size:13px; }
+  .qa-section ol { padding-left:20px;margin:0; }
+  .qa-section ol li { font-size:13px;line-height:1.8;color:#1e3a8a;margin-bottom:4px; }
+  .divider { text-align:center;margin:28px 0;color:var(--ink-soft);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.15em;position:relative; }
+  .divider::before,.divider::after { content:'';position:absolute;top:50%;width:38%;height:1px;background:var(--rule); }
+  .divider::before{left:0;} .divider::after{right:0;}
+  .footer { margin-top:40px;padding:16px 0 0;border-top:2px solid var(--rule);display:flex;justify-content:space-between;align-items:center;font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-soft);letter-spacing:0.05em; }
+  .tag { display:inline-block;background:var(--purple-light);color:var(--purple);font-size:11px;font-weight:600;font-family:'Space Mono',monospace;padding:2px 8px;border-radius:2px; }
+  a.back { display:inline-block;font-family:'Space Mono',monospace;font-size:11px;color:var(--acc);margin-top:28px;text-decoration:none;border:1px solid var(--rule);padding:4px 12px;border-radius:4px; }
+  @media(max-width:600px){.content{padding:0 16px 40px 24px;}.page::after{left:16px;}.header{padding:28px 20px 28px 24px;}.header h1{font-size:26px;}.dg{grid-template-columns:1fr;}table{font-size:12px;}}
+  @media print{body{background:white;padding:0;}.page{box-shadow:none;}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <div class="label">Class IX &middot; English Grammar</div>
+    <h1>Determiners</h1>
+    <div class="subtitle">Grammar Notes &nbsp;&middot;&nbsp; CBSE Based</div>
+    <div class="meta"><span>English Grammar</span><span>Determiners</span><span>CBSE Class IX</span></div>
+  </div>
+  <div class="content">
+
+    <div style="margin:32px 0 10px;text-align:center;">
+      <svg viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg" width="680" style="max-width:100%;filter:drop-shadow(0 4px 16px rgba(0,0,0,0.1))">
+        <rect width="680" height="200" fill="#fff7ed" rx="10"/>
+        <text x="340" y="22" text-anchor="middle" font-family="Space Mono,monospace" font-size="11" fill="#7c2d12" letter-spacing="2">TYPES OF DETERMINERS &mdash; OVERVIEW</text>
+        <rect x="270" y="35" width="140" height="36" rx="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+        <text x="340" y="49" text-anchor="middle" font-family="Lora,serif" font-size="13" font-weight="700" fill="#7c2d12">DETERMINERS</text>
+        <text x="340" y="63" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#9a3412">modify nouns</text>
+        <line x1="200" y1="71" x2="320" y2="71" stroke="#ea580c" stroke-width="1.2"/>
+        <line x1="200" y1="71" x2="200" y2="85" stroke="#ea580c" stroke-width="1.2"/>
+        <line x1="340" y1="71" x2="340" y2="85" stroke="#ea580c" stroke-width="1.2"/>
+        <line x1="480" y1="71" x2="360" y2="71" stroke="#ea580c" stroke-width="1.2"/>
+        <line x1="480" y1="71" x2="480" y2="85" stroke="#ea580c" stroke-width="1.2"/>
+        <line x1="90" y1="71" x2="200" y2="71" stroke="#ea580c" stroke-width="1.2"/>
+        <line x1="90" y1="71" x2="90" y2="85" stroke="#ea580c" stroke-width="1.2"/>
+        <line x1="590" y1="71" x2="480" y2="71" stroke="#ea580c" stroke-width="1.2"/>
+        <line x1="590" y1="71" x2="590" y2="85" stroke="#ea580c" stroke-width="1.2"/>
+        <rect x="28" y="85" width="124" height="28" rx="4" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.2"/>
+        <text x="90" y="99" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" font-weight="600" fill="#1e3a8a">Articles</text>
+        <text x="90" y="110" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#1e40af">a, an, the</text>
+        <rect x="138" y="85" width="124" height="28" rx="4" fill="#d1fae5" stroke="#16a34a" stroke-width="1.2"/>
+        <text x="200" y="99" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" font-weight="600" fill="#166534">Demonstratives</text>
+        <text x="200" y="110" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#166534">this, that, these, those</text>
+        <rect x="278" y="85" width="124" height="28" rx="4" fill="#ddd6fe" stroke="#7c3aed" stroke-width="1.2"/>
+        <text x="340" y="99" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" font-weight="600" fill="#5b21b6">Possessives</text>
+        <text x="340" y="110" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#5b21b6">my, your, his, our...</text>
+        <rect x="418" y="85" width="124" height="28" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.2"/>
+        <text x="480" y="99" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" font-weight="600" fill="#831843">Quantifiers</text>
+        <text x="480" y="110" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#9d174d">some, many, few, much...</text>
+        <rect x="528" y="85" width="124" height="28" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+        <text x="590" y="99" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" font-weight="600" fill="#92400e">Numerals</text>
+        <text x="590" y="110" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#92400e">one, two, first, second...</text>
+        <rect x="200" y="140" width="300" height="45" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="350" y="157" text-anchor="middle" font-family="Space Mono,monospace" font-size="10" fill="#7c2d12">Also includes: Interrogatives</text>
+        <text x="350" y="171" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#9a3412">which, what, whose &mdash; and Distributives: each, every, either, neither</text>
+      </svg>
+      <p style="font-size:11px;color:#6b6b6b;margin-top:6px;font-family:'Space Mono',monospace;letter-spacing:.05em">FIG: Classification of Determiners</p>
+    </div>
+
+    <div class="divider">&sect;</div>
+    <h2><span class="num">01</span> What are Determiners?</h2>
+    <div class="def-box"><strong>Determiners</strong> are words placed before a noun or noun phrase to clarify which thing is being referred to, or to provide more information about quantity, possession, or definiteness. They always precede (come before) the noun they modify.</div>
+    <ul>
+      <li>Determiners are different from adjectives &mdash; adjectives <em>describe</em> nouns, determiners <em>identify</em> or <em>quantify</em> them.</li>
+      <li>A determiner always comes <strong>before</strong> the noun and before any adjectives in the noun phrase.</li>
+      <li>Only <strong>one determiner</strong> can typically precede a noun at a time.</li>
+    </ul>
+    <div class="example"><em>The</em> old man sat on <em>a</em> bench. | <em>My</em> books are on <em>that</em> table. | <em>Some</em> children were playing.</div>
+
+    <div class="divider">&sect;</div>
+    <h2><span class="num">02</span> Articles &mdash; a, an, the</h2>
+    <div class="def-box">Articles are the most common determiners. <strong>a</strong> and <strong>an</strong> are <em>indefinite articles</em>; <strong>the</strong> is the <em>definite article</em>.</div>
+    <table>
+      <thead><tr><th>Article</th><th>Use</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>a</td><td>Before singular countable nouns starting with a consonant sound. Refers to any one of a class.</td><td>a book, a university, a European</td></tr>
+        <tr><td>an</td><td>Before singular countable nouns starting with a vowel sound. Refers to any one of a class.</td><td>an apple, an hour, an honest man</td></tr>
+        <tr><td>the</td><td>Before specific nouns (already known/mentioned). Used with unique things, superlatives, rivers, seas, mountains.</td><td>the Sun, the Ganges, the best answer</td></tr>
+        <tr><td>(no article)</td><td>Before plural/uncountable nouns in general sense. Before proper nouns, languages, meals, sports.</td><td>Water is essential. She speaks Hindi.</td></tr>
+      </tbody>
+    </table>
+    <div class="remember">Use <strong>a</strong> before consonant <em>sound</em> (not letter): a university (yu-sound), a one-rupee note (wu-sound). Use <strong>an</strong> before vowel sound: an hour (silent h), an honest man.</div>
+
+    <h3>Special uses of &ldquo;the&rdquo;</h3>
+    <ul>
+      <li>Before unique things: <em>the Sun, the Moon, the Earth, the sky</em></li>
+      <li>Before rivers, seas, oceans, mountain ranges: <em>the Ganges, the Pacific, the Himalayas</em></li>
+      <li>Before superlatives: <em>the best, the tallest, the most beautiful</em></li>
+      <li>Before ordinals: <em>the first, the second</em></li>
+      <li>With musical instruments: <em>she plays the violin</em></li>
+      <li>Before nationalities as a group: <em>the Indians, the French</em></li>
+    </ul>
+
+    <div class="divider">&sect;</div>
+    <h2><span class="num">03</span> Demonstrative Determiners</h2>
+    <div class="def-box"><strong>Demonstrative determiners</strong> point to a specific noun, indicating whether it is near or far from the speaker.</div>
+    <table>
+      <thead><tr><th>Determiner</th><th>Number</th><th>Distance</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>this</td><td>Singular</td><td>Near</td><td>This book is mine.</td></tr>
+        <tr><td>that</td><td>Singular</td><td>Far</td><td>That building is tall.</td></tr>
+        <tr><td>these</td><td>Plural</td><td>Near</td><td>These mangoes are sweet.</td></tr>
+        <tr><td>those</td><td>Plural</td><td>Far</td><td>Those stars shine brightly.</td></tr>
+      </tbody>
+    </table>
+    <div class="remember">Demonstratives can also be <em>pronouns</em> (when they stand alone: &ldquo;This is my pen&rdquo;). They are <em>determiners</em> only when followed by a noun: &ldquo;This pen is mine.&rdquo;</div>
+
+    <div class="divider">&sect;</div>
+    <h2><span class="num">04</span> Possessive Determiners</h2>
+    <div class="def-box"><strong>Possessive determiners</strong> show ownership or relationship. They come before a noun and replace the apostrophe-s form.</div>
+    <div class="example">my bag, your turn, his idea, her school, its tail, our house, their books, whose pen?</div>
+    <table>
+      <thead><tr><th>Person</th><th>Singular</th><th>Plural</th></tr></thead>
+      <tbody>
+        <tr><td>1st person</td><td>my</td><td>our</td></tr>
+        <tr><td>2nd person</td><td>your</td><td>your</td></tr>
+        <tr><td>3rd person</td><td>his / her / its</td><td>their</td></tr>
+        <tr><td>Interrogative</td><td colspan="2">whose (used in questions)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="divider">&sect;</div>
+    <h2><span class="num">05</span> Quantifiers</h2>
+    <div class="def-box"><strong>Quantifiers</strong> indicate the quantity (how much or how many) of the noun. They vary based on whether the noun is countable or uncountable.</div>
+    <div class="dg">
+      <div class="dc orange">
+        <div class="dn">Countable nouns only</div><div class="da">Used with plural nouns</div>
+        <div class="df">many, few, a few, several, a number of, both, each, every, either, neither</div>
+        <div class="dex">Many students came. Few birds were seen. Several books are missing.</div>
+      </div>
+      <div class="dc blue">
+        <div class="dn">Uncountable nouns only</div><div class="da">Used with singular nouns</div>
+        <div class="df">much, little, a little, a great deal of, a large amount of</div>
+        <div class="dex">Much water was wasted. Little time remains. A little sugar is needed.</div>
+      </div>
+      <div class="dc green">
+        <div class="dn">Both countable &amp; uncountable</div><div class="da">Versatile quantifiers</div>
+        <div class="df">some, any, no, enough, plenty of, a lot of, lots of, most, more, all</div>
+        <div class="dex">Some milk. Some books. Any help. A lot of time. A lot of people.</div>
+      </div>
+      <div class="dc purple">
+        <div class="dn">few vs a few &mdash; little vs a little</div><div class="da">Important distinction!</div>
+        <div class="df"><strong>few / little</strong>: negative meaning (hardly any). <strong>a few / a little</strong>: positive meaning (some, though not many).</div>
+        <div class="dex">few friends (almost no friends) vs a few friends (some friends).</div>
+      </div>
+    </div>
+
+    <div class="divider">&sect;</div>
+    <h2><span class="num">06</span> Numeral Determiners</h2>
+    <div class="def-box"><strong>Numeral determiners</strong> indicate the exact number or order of the noun.</div>
+    <table>
+      <thead><tr><th>Type</th><th>Examples</th><th>Usage</th></tr></thead>
+      <tbody>
+        <tr><td>Cardinal (exact number)</td><td>one, two, three, twenty, hundred</td><td>I have three pens. She ate two apples.</td></tr>
+        <tr><td>Ordinal (order/rank)</td><td>first, second, third, last, next</td><td>She won the first prize. This is my last chance.</td></tr>
+        <tr><td>Multiplicative</td><td>double, triple, fourfold</td><td>He earns double the amount.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="divider">&sect;</div>
+    <h2><span class="num">07</span> Distributive Determiners</h2>
+    <div class="def-box"><strong>Distributive determiners</strong> refer to members of a group individually or collectively.</div>
+    <div class="dg">
+      <div class="dc teal"><div class="dn">each</div><div class="da">Every individual, one by one</div><div class="df">Refers to members of a group individually. Always used with singular noun and verb.</div><div class="dex">Each student has a book. Each of them was rewarded.</div></div>
+      <div class="dc amber"><div class="dn">every</div><div class="da">All members without exception</div><div class="df">Refers to all members of a group (3 or more). Always used with singular noun and verb.</div><div class="dex">Every child deserves love. Every day is a new start.</div></div>
+      <div class="dc red"><div class="dn">either / neither</div><div class="da">For two choices</div><div class="df"><strong>either</strong>: one or the other of two. <strong>neither</strong>: not one nor the other of two. Both used with singular noun.</div><div class="dex">Either road leads to the city. Neither answer was correct.</div></div>
+      <div class="dc pink"><div class="dn">both</div><div class="da">Two things together</div><div class="df">Refers to two people/things together. Used with plural noun and verb.</div><div class="dex">Both the boys passed. Both roads are safe.</div></div>
+    </div>
+    <div class="remember">each and every: though similar, &ldquo;each&rdquo; considers members individually, &ldquo;every&rdquo; treats them as a collective. We say &ldquo;every day&rdquo; (routine) but &ldquo;each day&rdquo; (one by one). &ldquo;either/neither&rdquo; is for 2 things; &ldquo;any/none&rdquo; for 3 or more.</div>
+
+    <div class="divider">&sect;</div>
+    <h2><span class="num">08</span> Interrogative Determiners</h2>
+    <div class="def-box"><strong>Interrogative determiners</strong> &mdash; which, what, whose &mdash; are used before nouns in questions to ask about identity, selection, or ownership.</div>
+    <div class="example">Which book do you want? | What colour is your shirt? | Whose pen is this?</div>
+    <ul>
+      <li><strong>which</strong>: used when the choice is from a limited/known set. &ldquo;Which route should we take?&rdquo;</li>
+      <li><strong>what</strong>: used for open-ended questions with unlimited options. &ldquo;What subject do you like?&rdquo;</li>
+      <li><strong>whose</strong>: asks about possession. &ldquo;Whose car is parked outside?&rdquo;</li>
+    </ul>
+
+    <div class="divider">&sect;</div>
+    <h2><span class="num">09</span> Summary Table</h2>
+    <table>
+      <thead><tr><th>Type</th><th>Words</th><th>Used with</th></tr></thead>
+      <tbody>
+        <tr><td>Articles</td><td>a, an, the</td><td>countable (a/an=singular), all (the)</td></tr>
+        <tr><td>Demonstratives</td><td>this, that, these, those</td><td>this/that=singular; these/those=plural</td></tr>
+        <tr><td>Possessives</td><td>my, your, his, her, its, our, their, whose</td><td>any noun</td></tr>
+        <tr><td>Quantifiers (count.)</td><td>many, few, a few, several, each, every</td><td>countable plural nouns</td></tr>
+        <tr><td>Quantifiers (uncount.)</td><td>much, little, a little</td><td>uncountable nouns</td></tr>
+        <tr><td>Quantifiers (both)</td><td>some, any, no, enough, all, most, a lot of</td><td>both types</td></tr>
+        <tr><td>Numerals</td><td>one/two... (cardinal), first/second... (ordinal)</td><td>countable nouns</td></tr>
+        <tr><td>Distributives</td><td>each, every, either, neither, both</td><td>each/every/either/neither=singular; both=plural</td></tr>
+        <tr><td>Interrogatives</td><td>which, what, whose</td><td>any noun (in questions)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="divider">&sect;</div>
+    <div class="qa-section">
+      <h3>IMPORTANT QUESTIONS (for exam)</h3>
+      <ol>
+        <li>What are determiners? How are they different from adjectives?</li>
+        <li>What is the difference between &lsquo;a&rsquo; and &lsquo;an&rsquo;? Give two examples each.</li>
+        <li>When do we NOT use an article? Give examples.</li>
+        <li>What is the difference between &lsquo;few&rsquo; and &lsquo;a few&rsquo;? Use both in sentences.</li>
+        <li>What is the difference between &lsquo;little&rsquo; and &lsquo;a little&rsquo;?</li>
+        <li>What is the difference between &lsquo;much&rsquo; and &lsquo;many&rsquo;?</li>
+        <li>Distinguish between &lsquo;each&rsquo; and &lsquo;every&rsquo;.</li>
+        <li>What is the difference between &lsquo;either&rsquo; and &lsquo;neither&rsquo;?</li>
+        <li>When do we use &lsquo;which&rsquo; vs &lsquo;what&rsquo; as a determiner?</li>
+        <li>Fill in the blank: &ldquo;___ honest man always speaks the truth.&rdquo; (a/an)</li>
+        <li>Identify the determiners: &ldquo;Some children played with those toys in the park.&rdquo;</li>
+        <li>Use &lsquo;some&rsquo; and &lsquo;any&rsquo; in sentences of your own.</li>
+      </ol>
+    </div>
+
+    <div class="divider">&sect;</div>
+    <h2><span class="num">10</span> Key Terms</h2>
+    <table>
+      <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Determiner</td><td>Word placed before noun to identify or quantify it</td></tr>
+        <tr><td>Definite article</td><td>&ldquo;the&rdquo; &mdash; refers to specific/known noun</td></tr>
+        <tr><td>Indefinite article</td><td>&ldquo;a/an&rdquo; &mdash; refers to any one of a class</td></tr>
+        <tr><td>Countable noun</td><td>Noun that can be counted (pen, book, apple)</td></tr>
+        <tr><td>Uncountable noun</td><td>Noun that cannot be counted (water, milk, advice)</td></tr>
+        <tr><td>Demonstrative</td><td>Points to specific noun (this, that, these, those)</td></tr>
+        <tr><td>Possessive</td><td>Shows ownership (my, your, his, her, our, their)</td></tr>
+        <tr><td>Quantifier</td><td>Shows quantity (some, many, much, few, little)</td></tr>
+        <tr><td>Distributive</td><td>Refers to members individually (each, every, either)</td></tr>
+        <tr><td>Interrogative determiner</td><td>Used in questions (which, what, whose)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="footer">
+      <span>English Grammar &middot; Determiners</span>
+      <span class="tag">More Coming Soon!</span>
+      <span>Made by Avi</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

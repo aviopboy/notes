@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duo Class 9 Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:#1a1a1a;--ink-mid:#3d3d3d;--ink-soft:#6b6b6b;
+    --paper:#fffef9;--bg:#e8e4dc;
+  }
+  * { margin:0;padding:0;box-sizing:border-box; }
+  body { font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding:24px 16px 60px; }
+
+  .hero { max-width:860px;margin:0 auto 32px;background:linear-gradient(135deg,#1e1b4b 0%,#312e81 60%,#1e3a8a 100%);border-radius:8px;padding:40px 48px;box-shadow:0 8px 48px rgba(0,0,0,0.22);position:relative;overflow:hidden; }
+  .hero::before { content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.04);pointer-events:none; }
+  .hero::after { content:'';position:absolute;bottom:-60px;left:30px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,0.03);pointer-events:none; }
+  .hero-label { font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.22em;color:#a5b4fc;text-transform:uppercase;margin-bottom:10px; }
+  .hero h1 { font-family:'Lora',serif;font-size:38px;font-weight:700;color:white;line-height:1.15;margin-bottom:8px; }
+  .hero-sub { font-size:15px;color:#c7d2fe;font-weight:300;margin-bottom:20px; }
+  .hero-tags { display:flex;gap:10px;flex-wrap:wrap; }
+  .hero-tags span { font-family:'Space Mono',monospace;font-size:11px;color:#a5b4fc;background:rgba(255,255,255,0.1);padding:4px 12px;border-radius:20px;border:1px solid rgba(255,255,255,0.15); }
+
+  .wrapper { max-width:860px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:20px; }
+
+  .section-card { background:white;border-radius:8px;overflow:hidden;box-shadow:0 2px 20px rgba(0,0,0,0.1); }
+  .sc-head { padding:18px 22px 16px;position:relative; }
+  .sc-head::after { content:'';position:absolute;bottom:0;left:0;right:0;height:2px; }
+  .sc-icon { font-size:22px;margin-bottom:6px; }
+  .sc-title { font-family:'Lora',serif;font-size:20px;font-weight:700;color:white;margin-bottom:2px; }
+  .sc-sub { font-size:12px;color:rgba(255,255,255,0.75);font-family:'Space Mono',monospace;letter-spacing:0.05em; }
+
+  .science .sc-head { background:linear-gradient(135deg,#1a5c38,#0f3d26); }
+  .it .sc-head { background:linear-gradient(135deg,#0f4c75,#071e30); }
+  .english .sc-head { background:linear-gradient(135deg,#7c2d12,#431407); }
+  .sst .sc-head { background:linear-gradient(135deg,#78350f,#451a03); }
+
+  .sc-body { padding:12px 10px 16px; }
+
+  .subsection { margin-bottom:6px; }
+  .sub-head { font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;padding:6px 12px 5px;border-radius:4px;margin-bottom:4px;display:flex;align-items:center;gap:6px; }
+
+  .science .sub-head.bio { background:#e8f5ee;color:#1a5c38; }
+  .science .sub-head.phy { background:#eff6ff;color:#1e40af; }
+  .science .sub-head.chem { background:#fef9ec;color:#78350f; }
+  .sst .sub-head.civ { background:#fef2f2;color:#991b1b; }
+  .sst .sub-head.hist { background:#fffbeb;color:#92400e; }
+  .sst .sub-head.eco { background:#ecfdf5;color:#065f46; }
+  .sst .sub-head.geo { background:#eff6ff;color:#1e40af; }
+
+  .note-link { display:flex;align-items:center;justify-content:space-between;padding:7px 12px;border-radius:6px;text-decoration:none;color:var(--ink-mid);font-size:13px;transition:background 0.15s; margin-bottom:2px; }
+  .note-link:hover { background:#f3f4f6; }
+  .note-link .nl-name { font-weight:500;color:var(--ink); }
+  .note-link .nl-ch { font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-soft); }
+  .note-link .nl-arr { font-size:14px;color:#9ca3af; }
+  .note-link:hover .nl-arr { color:var(--ink-mid); }
+
+  .coming { display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:6px;font-size:12.5px;color:#9ca3af;font-style:italic; }
+  .coming::before { content:'';width:8px;height:8px;border-radius:50%;border:1.5px dashed #d1d5db;flex-shrink:0; }
+
+  .full-width { grid-column:1/-1; }
+  .two-col { display:grid;grid-template-columns:1fr 1fr;gap:16px; }
+
+  .footer-note { max-width:860px;margin:28px auto 0;text-align:center;font-family:'Space Mono',monospace;font-size:11px;color:#9ca3af;letter-spacing:0.05em; }
+
+  @media(max-width:640px) { .wrapper{grid-template-columns:1fr;} .hero{padding:28px 24px;} .hero h1{font-size:28px;} .two-col{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">CBSE &middot; Class IX &middot; 2024&ndash;25</div>
+  <h1>Avi and Shaurya's Class 9<br>Notes (Old NCERT)</h1>
+  <div class="hero-sub">All subjects &middot; NCERT Based</div>
+  <div class="hero-tags">
+    <span>Science</span><span>SST</span><span>I.T.</span><span>English</span> <span>Hindi</span><span>Mathematics</span>
+  </div>
+</div>
+
+<div class="wrapper">
+
+  <!-- SCIENCE -->
+  <div class="section-card science" style="grid-column:1/-1;">
+    <div class="sc-head">
+      <div class="sc-icon">&#x1F52C;</div>
+      <div class="sc-title">Science (Old)</div>
+      <div class="sc-sub">Biology &middot; Physics &middot; Chemistry</div>
+    </div>
+    <div class="sc-body">
+      <div class="two-col">
+        <!-- Biology -->
+        <div>
+          <div class="subsection">
+            <div class="sub-head bio">&#x1F331; Biology</div>
+            <a class="note-link" href="Science/Biology/cell.html">
+              <span class="nl-name">Cell &mdash; The Fundamental Unit of Life</span>
+              <span class="nl-ch">Ch 5</span>
+              <span class="nl-arr">&#x2192;</span>
+            </a>
+            <a class="note-link" href="Science/Biology/tissues.html">
+              <span class="nl-name">Tissues</span>
+              <span class="nl-ch">Ch 6</span>
+              <span class="nl-arr">&#x2192;</span>
+            </a>
+            <div class="coming">Reproduction</div>
+            <div class="coming">Diversity</div>
+          </div>
+        </div>
+        <!-- Physics + Chemistry -->
+        <div>
+          <div class="subsection">
+            <div class="sub-head phy">&#x26A1; Physics</div>
+            <a class="note-link" href="Science/Physics/motion.html">
+              <span class="nl-name">Motion</span>
+              <span class="nl-ch">Ch 8</span>
+              <span class="nl-arr">&#x2192;</span>
+            </a>
+            <div class="coming">Force and Laws of Motion</div>
+            <div class="coming">Work, Energy and Simple Machines</div>
+            <div class="coming">Sound</div>
+          </div>
+          <div class="subsection" style="margin-top:12px;">
+            <div class="sub-head chem">&#x1F9EA; Chemistry</div>
+            <a class="note-link" href="Science/Chemistry/matter.html">
+              <span class="nl-name">Is Matter Around Us Pure?</span>
+              <span class="nl-ch">Ch 1</span>
+              <span class="nl-arr">&#x2192;</span>
+            </a>
+            <div class="coming">Atoms and Molecules</div>
+            <div class="coming">Structure of the Atom</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SST -->
+  <div class="section-card sst">
+    <div class="sc-head">
+      <div class="sc-icon">&#x1F5FA;&#xFE0F;</div>
+      <div class="sc-title">Social Science (Old)</div>
+      <div class="sc-sub">History &middot; Geography &middot; Civics &middot; Economics</div>
+    </div>
+    <div class="sc-body">
+      <div class="subsection">
+        <div class="sub-head hist">&#x1F4D6; History</div>
+        <div class="coming">The French Revolution</div>
+        <div class="coming">Socialism in Europe &amp; Russian Revolution</div>
+        <div class="coming">Nazism and the Rise of Hitler</div>
+        <div class="coming">Forest Society and Colonialism</div>
+      </div>
+      <div class="subsection" style="margin-top:8px;">
+        <div class="sub-head geo">&#x1F30D; Geography</div>
+        <div class="coming">India &mdash; Size and Location</div>
+        <div class="coming">Physical Features of India</div>
+        <div class="coming">Drainage</div>
+        <div class="coming">Climate</div>
+      </div>
+      <div class="subsection" style="margin-top:8px;">
+        <div class="sub-head civ">&#x2696;&#xFE0F; Civics </div>
+            <a class="note-link" href="Social/Civics/democracy.html">
+              <span class="nl-name">What is Democracy? Why Democracy?</span>
+              <span class="nl-ch">Ch 1</span>
+              <span class="nl-arr">&#x2192;</span>
+            </a>
+        <div class="coming">Constitutional Design</div>
+        <div class="coming">Electoral Politics</div>
+      </div>
+      <div class="subsection" style="margin-top:8px;">
+        <div class="sub-head eco">&#x1F4B0; Economics</div>
+        <div class="coming">The Story of Village Palampur</div>
+        <div class="coming">People as Resource</div>
+        <div class="coming">Poverty as a Challenge</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IT + English stacked -->
+  <div style="display:flex;flex-direction:column;gap:20px;">
+    <!-- IT -->
+    <div class="section-card it">
+      <div class="sc-head">
+        <div class="sc-icon">&#x1F4BB;</div>
+        <div class="sc-title">Information Technology</div>
+        <div class="sc-sub">Code 402 &middot; Units 1&ndash;5</div>
+      </div>
+      <div class="sc-body">
+        <div class="coming">Unit 1 &mdash; Communication Skills</div>
+        <div class="coming">Unit 2 &mdash; Self-Management Skills</div>
+        <a class="note-link" href="IT/it_unit3.html">
+          <span class="nl-name">Unit 3 &mdash; Basic ICT Skills-I</span>
+          <span class="nl-arr">&#x2192;</span>
+        </a>
+        <div class="coming">Unit 4 &mdash; Entrepreneurial Skills</div>
+        <div class="coming">Unit 5 &mdash; Green Skills-I</div>
+      </div>
+    </div>
+
+    <!-- English -->
+    <div class="section-card english">
+      <div class="sc-head">
+        <div class="sc-icon">&#x1F4DD;</div>
+        <div class="sc-title">English</div>
+        <div class="sc-sub">Literature &middot; Grammar &middot; Writing</div>
+      </div>
+      <div class="sc-body">
+        <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;padding:6px 12px 5px;border-radius:4px;margin-bottom:4px;background:#fff7ed;color:#7c2d12;">&#x1F4D6; Grammar</div>
+        <a class="note-link" href="English/determiners.html">
+          <span class="nl-name">Determiners</span>
+          <span class="nl-arr">&#x2192;</span>
+        </a>
+        <div class="coming">???</div>
+        <div class="coming">???</div>
+        <div class="coming">???</div>
+        <div class="coming">???</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer-note">Made by Avi &nbsp;&middot;&nbsp; Class IX &nbsp;&middot;&nbsp; CBSE 2024&ndash;25 &nbsp;&middot;&nbsp; </div>
+
+</body>
+</html>

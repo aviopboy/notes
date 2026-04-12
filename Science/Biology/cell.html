@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cell — The Fundamental Unit of Life | Class 9 Biology</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a5c38;
+    --green-mid: #2d8a55;
+    --green-light: #e8f5ee;
+    --green-pale: #f4fbf7;
+    --amber: #b45309;
+    --amber-light: #fef3c7;
+    --blue: #1e40af;
+    --blue-light: #eff6ff;
+    --red: #9b1c1c;
+    --red-light: #fef2f2;
+    --purple: #5b21b6;
+    --purple-light: #f5f3ff;
+    --ink: #1a1a1a;
+    --ink-mid: #3d3d3d;
+    --ink-soft: #6b6b6b;
+    --paper: #fffef9;
+    --rule: #d4e8db;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #e9ede6;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 30px 16px 60px;
+  }
+
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+    background: var(--paper);
+    border-radius: 4px;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.18), 0 1px 4px rgba(0,0,0,0.1);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Notebook ruling lines effect */
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: repeating-linear-gradient(
+      transparent,
+      transparent 31px,
+      #d6e8de 31px,
+      #d6e8de 32px
+    );
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* Red margin line */
+  .page::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 72px; bottom: 0; width: 1.5px;
+    background: rgba(200, 100, 100, 0.3);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    padding: 0 40px 60px 88px;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, var(--green) 0%, #0f3d26 100%);
+    padding: 36px 40px 36px 88px;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 0;
+  }
+
+  .header .label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: #7ecba0;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .header h1 {
+    font-family: 'Lora', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+
+  .header .subtitle {
+    font-size: 14px;
+    color: #a7d9bc;
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .header .meta {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .header .meta span {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: #7ecba0;
+    background: rgba(255,255,255,0.1);
+    padding: 4px 10px;
+    border-radius: 2px;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  /* Cell SVG diagram */
+  .cell-diagram {
+    margin: 36px 0 10px;
+    text-align: center;
+  }
+
+  .cell-diagram svg {
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 4px 16px rgba(0,0,0,0.1));
+  }
+
+  /* Section headings */
+  h2 {
+    font-family: 'Lora', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--green);
+    margin: 32px 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--green-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  h2 .num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    background: var(--green);
+    color: white;
+    padding: 2px 7px;
+    border-radius: 2px;
+    font-weight: 400;
+  }
+
+  h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-mid);
+    margin: 18px 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--ink-mid);
+    margin-bottom: 10px;
+  }
+
+  /* Definition box */
+  .def-box {
+    background: var(--green-light);
+    border-left: 4px solid var(--green-mid);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--green);
+    line-height: 1.75;
+  }
+
+  .def-box strong {
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  /* Important / Remember box */
+  .remember {
+    background: var(--amber-light);
+    border: 1.5px solid #f59e0b;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--amber);
+  }
+
+  .remember::before {
+    content: '★ Remember: ';
+    font-weight: 700;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Comparison table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+
+  thead tr {
+    background: var(--green);
+    color: white;
+  }
+
+  thead th {
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+
+  tbody tr:nth-child(even) { background: var(--green-pale); }
+  tbody tr:nth-child(odd) { background: white; }
+
+  tbody td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--rule);
+    line-height: 1.5;
+    color: var(--ink-mid);
+    vertical-align: top;
+  }
+
+  tbody td:first-child {
+    font-weight: 600;
+    color: var(--green);
+  }
+
+  /* Organelle cards */
+  .organelle-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .org-card {
+    border: 1.5px solid var(--rule);
+    border-radius: 8px;
+    padding: 12px 14px;
+    background: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .org-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .org-card.green::before { background: var(--green-mid); }
+  .org-card.blue::before { background: #3b82f6; }
+  .org-card.amber::before { background: #f59e0b; }
+  .org-card.red::before { background: #ef4444; }
+  .org-card.purple::before { background: #8b5cf6; }
+  .org-card.teal::before { background: #14b8a6; }
+
+  .org-card .org-name {
+    font-family: 'Lora', serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .org-card .org-aka {
+    font-size: 11px;
+    color: var(--ink-soft);
+    font-style: italic;
+    margin-bottom: 6px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .org-card .org-fn {
+    font-size: 12.5px;
+    color: var(--ink-mid);
+    line-height: 1.65;
+  }
+
+  /* Bullet list */
+  ul {
+    padding-left: 0;
+    list-style: none;
+    margin: 10px 0;
+  }
+
+  ul li {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ink-mid);
+    padding-left: 20px;
+    position: relative;
+    margin-bottom: 2px;
+  }
+
+  ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--green-mid);
+    font-weight: 700;
+  }
+
+  /* Question section */
+  .qa-section {
+    background: var(--blue-light);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin: 18px 0;
+    border: 1px solid #bfdbfe;
+  }
+
+  .qa-section h3 {
+    color: var(--blue);
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+
+  .qa-section ol {
+    padding-left: 20px;
+    margin: 0;
+  }
+
+  .qa-section ol li {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #1e3a8a;
+    margin-bottom: 4px;
+  }
+
+  /* Difference badge */
+  .diff-badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    vertical-align: middle;
+    margin-left: 4px;
+  }
+
+  .badge-pro { background: var(--green-light); color: var(--green); }
+  .badge-eu  { background: var(--blue-light); color: var(--blue); }
+
+  /* Divider */
+  .divider {
+    text-align: center;
+    margin: 28px 0;
+    color: var(--ink-soft);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    position: relative;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 38%;
+    height: 1px;
+    background: var(--rule);
+  }
+  .divider::before { left: 0; }
+  .divider::after { right: 0; }
+
+  /* Footer */
+  .footer {
+    margin-top: 40px;
+    padding: 16px 0 0;
+    border-top: 2px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--purple-light);
+    color: var(--purple);
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'Space Mono', monospace;
+    padding: 2px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 600px) {
+    .content { padding: 0 16px 40px 24px; }
+    .page::after { left: 16px; }
+    .header { padding: 28px 20px 28px 24px; }
+    .header h1 { font-size: 26px; }
+    .organelle-grid { grid-template-columns: 1fr; }
+    table { font-size: 12px; }
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="label">Class IX · Biology · Chapter 5</div>
+    <h1>Cell — The Fundamental<br>Unit of Life</h1>
+    <div class="subtitle">Practical Copy Notes &nbsp;·&nbsp; NCERT Based</div>
+    <div class="meta">
+      <span>Chapter 5</span>
+      <span>Biology</span>
+      <span>CBSE Class IX</span>
+    </div>
+  </div>
+
+  <div class="content">
+    <a href="../../index.html" style="display:inline-block;font-family:'Space Mono',monospace;font-size:11px;color:#1a5c38;margin-top:28px;text-decoration:none;border:1px solid #d4e8db;padding:4px 12px;border-radius:4px;">&larr; Back to Notes Home</a>
+
+    <!-- Cell Diagram -->
+    <div class="cell-diagram">
+      <!-- Animal Cell SVG -->
+      <svg viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg" width="700">
+        <!-- Background -->
+        <rect width="700" height="400" fill="#f4fbf7" rx="10"/>
+        <text x="350" y="22" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="#2d8a55" letter-spacing="2">ANIMAL CELL — DIAGRAM</text>
+
+        <!-- Cell membrane (outer) -->
+        <ellipse cx="250" cy="205" rx="190" ry="155" fill="#d4f4e4" stroke="#2d8a55" stroke-width="3"/>
+        <text x="58" y="115" font-family="DM Sans, sans-serif" font-size="10" fill="#1a5c38" text-anchor="end">Cell</text>
+        <text x="58" y="127" font-family="DM Sans, sans-serif" font-size="10" fill="#1a5c38" text-anchor="end">membrane</text>
+        <line x1="62" y1="120" x2="80" y2="130" stroke="#2d8a55" stroke-width="1"/>
+
+        <!-- Cytoplasm label -->
+        <text x="130" y="310" font-family="DM Sans, sans-serif" font-size="10" fill="#3d8a60" text-anchor="middle">Cytoplasm</text>
+
+        <!-- Nucleus -->
+        <ellipse cx="255" cy="195" rx="60" ry="50" fill="#c7d2fe" stroke="#4338ca" stroke-width="2"/>
+        <!-- Nuclear membrane dotted -->
+        <ellipse cx="255" cy="195" rx="55" ry="45" fill="none" stroke="#6366f1" stroke-width="1" stroke-dasharray="4,3"/>
+        <!-- Nucleolus -->
+        <ellipse cx="255" cy="193" rx="18" ry="14" fill="#818cf8"/>
+        <text x="255" y="197" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="white" font-weight="700">Nucleolus</text>
+        <!-- Nucleus label -->
+        <text x="315" y="150" font-family="DM Sans,sans-serif" font-size="10" fill="#3730a3">Nucleus</text>
+        <line x1="312" y1="153" x2="295" y2="170" stroke="#6366f1" stroke-width="1"/>
+        <text x="315" y="163" font-family="DM Sans,sans-serif" font-size="9" fill="#6366f1">(nuclear</text>
+        <text x="315" y="174" font-family="DM Sans,sans-serif" font-size="9" fill="#6366f1">membrane)</text>
+
+        <!-- Mitochondria -->
+        <ellipse cx="165" cy="230" rx="28" ry="15" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+        <path d="M150,228 Q160,220 170,228 Q180,236 190,228" fill="none" stroke="#b45309" stroke-width="1"/>
+        <text x="112" y="250" font-family="DM Sans,sans-serif" font-size="9" fill="#92400e" text-anchor="middle">Mitochondria</text>
+        <line x1="130" y1="247" x2="148" y2="236" stroke="#b45309" stroke-width="1"/>
+
+        <!-- Endoplasmic Reticulum (rough) -->
+        <path d="M185,255 Q195,248 205,258 Q215,268 225,258 Q235,248 245,258" fill="none" stroke="#0891b2" stroke-width="2"/>
+        <!-- ribosomes on ER -->
+        <circle cx="197" cy="252" r="3" fill="#0e7490"/>
+        <circle cx="215" cy="262" r="3" fill="#0e7490"/>
+        <circle cx="233" cy="252" r="3" fill="#0e7490"/>
+        <text x="188" y="285" font-family="DM Sans,sans-serif" font-size="9" fill="#0e7490">Rough ER</text>
+
+        <!-- Golgi apparatus -->
+        <path d="M305,225 Q320,220 320,230 Q320,240 305,235" fill="none" stroke="#7c3aed" stroke-width="1.5"/>
+        <path d="M305,235 Q322,228 322,240 Q322,252 305,247" fill="none" stroke="#7c3aed" stroke-width="1.5"/>
+        <path d="M305,247 Q324,238 324,252 Q324,262 305,257" fill="none" stroke="#7c3aed" stroke-width="1.5"/>
+        <text x="340" y="248" font-family="DM Sans,sans-serif" font-size="9" fill="#6d28d9">Golgi</text>
+        <text x="340" y="258" font-family="DM Sans,sans-serif" font-size="9" fill="#6d28d9">apparatus</text>
+        <line x1="335" y1="248" x2="328" y2="245" stroke="#7c3aed" stroke-width="1"/>
+
+        <!-- Vacuole (small in animal) -->
+        <ellipse cx="175" cy="165" rx="18" ry="13" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+        <text x="138" y="155" font-family="DM Sans,sans-serif" font-size="9" fill="#065f46">Vacuole</text>
+        <line x1="155" y1="158" x2="163" y2="163" stroke="#059669" stroke-width="1"/>
+
+        <!-- Lysosome -->
+        <circle cx="310" cy="290" r="12" fill="#fca5a5" stroke="#dc2626" stroke-width="1.5"/>
+        <text x="310" y="294" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7" fill="#991b1b" font-weight="700">Lys</text>
+        <text x="330" y="313" font-family="DM Sans,sans-serif" font-size="9" fill="#991b1b">Lysosome</text>
+        <line x1="328" y1="309" x2="320" y2="298" stroke="#dc2626" stroke-width="1"/>
+
+        <!-- Centriole -->
+        <rect x="270" y="140" width="20" height="8" rx="3" fill="#6b7280" stroke="#374151" stroke-width="1"/>
+        <rect x="278" y="136" width="8" height="20" rx="3" fill="#9ca3af" stroke="#374151" stroke-width="1"/>
+        <text x="300" y="138" font-family="DM Sans,sans-serif" font-size="9" fill="#374151">Centriole</text>
+
+        <!-- PLANT CELL -->
+        <rect x="470" y="35" width="200" height="340" rx="8" fill="#bbf7d0" stroke="#16a34a" stroke-width="3"/>
+        <!-- Cell wall -->
+        <rect x="460" y="30" width="210" height="350" rx="12" fill="none" stroke="#15803d" stroke-width="5"/>
+        <text x="660" y="130" font-family="DM Sans,sans-serif" font-size="9" fill="#14532d" text-anchor="start"> Cell</text>
+        <text x="660" y="141" font-family="DM Sans,sans-serif" font-size="9" fill="#14532d" text-anchor="start"> wall</text>
+        <line x1="659" y1="132" x2="670" y2="132" stroke="#15803d" stroke-width="1"/>
+
+        <text x="565" y="22" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="#15803d" letter-spacing="2">PLANT CELL — DIAGRAM</text>
+
+        <!-- Nucleus plant -->
+        <ellipse cx="560" cy="185" rx="45" ry="38" fill="#c7d2fe" stroke="#4338ca" stroke-width="2"/>
+        <ellipse cx="560" cy="185" rx="18" ry="14" fill="#818cf8"/>
+        <text x="560" y="189" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="white" font-weight="700">Nucleolus</text>
+        <text x="530" y="220" font-family="DM Sans,sans-serif" font-size="9" fill="#3730a3">Nucleus</text>
+
+        <!-- Chloroplast -->
+        <ellipse cx="500" cy="130" rx="30" ry="14" fill="#4ade80" stroke="#15803d" stroke-width="1.5"/>
+        <path d="M483,130 Q495,122 507,130 Q519,138 483,130" fill="#22c55e" opacity="0.6"/>
+        <text x="460" y="110" font-family="DM Sans,sans-serif" font-size="9" fill="#14532d">Chloro-</text>
+        <text x="460" y="121" font-family="DM Sans,sans-serif" font-size="9" fill="#14532d">plast</text>
+        <line x1="483" y1="120" x2="488" y2="126" stroke="#15803d" stroke-width="1"/>
+
+        <!-- Large vacuole (plant) -->
+        <ellipse cx="590" cy="280" rx="50" ry="55" fill="#d1fae5" stroke="#059669" stroke-width="2" opacity="0.8"/>
+        <text x="590" y="278" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#065f46" font-weight="600">Central</text>
+        <text x="590" y="291" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#065f46" font-weight="600">Vacuole</text>
+
+        <!-- Mitochondria plant -->
+        <ellipse cx="495" cy="250" rx="20" ry="10" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+        <text x="470" y="272" font-family="DM Sans,sans-serif" font-size="8" fill="#92400e">Mito-</text>
+        <text x="470" y="282" font-family="DM Sans,sans-serif" font-size="8" fill="#92400e">chondria</text>
+
+        <!-- ER plant -->
+        <path d="M510,205 Q520,198 530,208 Q540,218 550,208" fill="none" stroke="#0891b2" stroke-width="1.5"/>
+        <text x="510" y="226" font-family="DM Sans,sans-serif" font-size="8" fill="#0e7490">ER</text>
+      </svg>
+      <p style="font-size:11px;color:#6b6b6b;margin-top:6px;font-family:'Space Mono',monospace;letter-spacing:.05em">FIG: Animal Cell (Left) &nbsp;|&nbsp; Plant Cell (Right)</p>
+    </div>
+
+    <div class="divider">§</div>
+
+    <!-- 1. Introduction -->
+    <h2><span class="num">01</span> Introduction</h2>
+
+    <div class="def-box">
+      <strong>Cell</strong> is the basic structural and functional unit of all living organisms. It is the smallest unit capable of independent existence and performing all the essential functions of life.
+    </div>
+
+    <ul>
+      <li>The word <em>cell</em> was first coined by <strong>Robert Hooke</strong> in 1665. He observed cork slices under his microscope and named the box-like compartments "cells".</li>
+      <li><strong>Anton van Leeuwenhoek</strong> was the first to observe living cells (bacteria) under a microscope.</li>
+      <li><strong>Robert Brown</strong> discovered the <em>nucleus</em> in 1831.</li>
+      <li>The Cell Theory was proposed by <strong>Schleiden</strong> (1838) and <strong>Schwann</strong> (1839), later modified by <strong>Rudolf Virchow</strong> (1855).</li>
+    </ul>
+
+    <div class="remember">All cells arise from pre-existing cells (Omnis cellula e cellula — Rudolf Virchow).</div>
+
+    <!-- Cell Theory -->
+    <h2><span class="num">02</span> Cell Theory</h2>
+    <ul>
+      <li>All living organisms are composed of cells.</li>
+      <li>The cell is the basic unit of life.</li>
+      <li>All new cells arise from pre-existing cells by cell division.</li>
+    </ul>
+
+    <div class="divider">§</div>
+
+    <!-- 3. Types -->
+    <h2><span class="num">03</span> Types of Cells</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Prokaryotic Cell <span class="diff-badge badge-pro">PRO</span></th>
+          <th>Eukaryotic Cell <span class="diff-badge badge-eu">EU</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Size</td><td>1–10 µm (small)</td><td>10–100 µm (larger)</td></tr>
+        <tr><td>Nucleus</td><td>No true nucleus; nucleoid region</td><td>True nucleus with nuclear membrane</td></tr>
+        <tr><td>Membrane-bound organelles</td><td>Absent</td><td>Present (mitochondria, ER, etc.)</td></tr>
+        <tr><td>Cell wall</td><td>Present (peptidoglycan)</td><td>Present in plants (cellulose); absent in animals</td></tr>
+        <tr><td>DNA</td><td>Circular, in cytoplasm</td><td>Linear, in nucleus</td></tr>
+        <tr><td>Ribosome</td><td>70S type</td><td>80S type (70S in organelles)</td></tr>
+        <tr><td>Examples</td><td>Bacteria, Blue-green algae</td><td>Plants, Animals, Fungi</td></tr>
+      </tbody>
+    </table>
+
+    <div class="divider">§</div>
+
+    <!-- 4. Cell Structures -->
+    <h2><span class="num">04</span> Parts of the Cell</h2>
+
+    <h3>A. Cell Wall</h3>
+    <ul>
+      <li>Found only in <strong>plant cells</strong>, fungi, and bacteria.</li>
+      <li>Made of <strong>cellulose</strong> in plants.</li>
+      <li>Provides rigidity, mechanical strength, and shape.</li>
+      <li>Fully permeable — allows substances to pass freely.</li>
+    </ul>
+
+    <h3>B. Cell Membrane (Plasma Membrane)</h3>
+    <ul>
+      <li>Present in <strong>all cells</strong> (both plant and animal).</li>
+      <li>Made of <strong>lipids and proteins</strong> (Fluid Mosaic Model by Singer &amp; Nicolson).</li>
+      <li><strong>Selectively permeable</strong> — allows entry of selected substances only.</li>
+      <li>Controls the movement of substances in and out of the cell.</li>
+    </ul>
+
+    <div class="remember">Osmosis is the movement of water molecules through a selectively permeable membrane from a region of higher water concentration to lower water concentration.</div>
+
+    <h3>C. Nucleus</h3>
+    <ul>
+      <li>Called the <strong>"control centre"</strong> or <strong>"brain"</strong> of the cell.</li>
+      <li>Bounded by a double-layered <strong>nuclear membrane</strong> with nuclear pores.</li>
+      <li>Contains <strong>chromosomes</strong> (made of DNA + proteins = chromatin).</li>
+      <li>Controls all cell activities and heredity.</li>
+      <li><strong>Nucleolus</strong>: dense body inside nucleus; site of rRNA synthesis.</li>
+    </ul>
+
+    <div class="divider">§</div>
+
+    <!-- 5. Organelles -->
+    <h2><span class="num">05</span> Cell Organelles &amp; Their Functions</h2>
+
+    <div class="organelle-grid">
+
+      <div class="org-card green">
+        <div class="org-name">🟢 Mitochondria</div>
+        <div class="org-aka">"Powerhouse of the Cell"</div>
+        <div class="org-fn">Site of cellular respiration. Produces energy in the form of <strong>ATP</strong>. Has its own DNA and ribosomes (semi-autonomous). Double-membraned; inner membrane folded into <em>cristae</em>.</div>
+      </div>
+
+      <div class="org-card blue">
+        <div class="org-name">🔵 Endoplasmic Reticulum (ER)</div>
+        <div class="org-aka">"Cell's Transport System"</div>
+        <div class="org-fn"><strong>Rough ER</strong>: has ribosomes, synthesizes proteins. <strong>Smooth ER</strong>: no ribosomes, synthesizes lipids &amp; steroids, detoxification. Forms a network throughout cytoplasm.</div>
+      </div>
+
+      <div class="org-card amber">
+        <div class="org-name">🟡 Golgi Apparatus</div>
+        <div class="org-aka">"Post Office / Packaging Centre"</div>
+        <div class="org-fn">Modifies, packages, and ships proteins. Involved in the formation of <strong>lysosomes</strong>. Appears as flattened, membrane-bound sacs called <em>cisternae</em>.</div>
+      </div>
+
+      <div class="org-card red">
+        <div class="org-name">🔴 Lysosomes</div>
+        <div class="org-aka">"Suicide Bags of the Cell"</div>
+        <div class="org-fn">Contain powerful digestive enzymes. Digest foreign particles, old organelles, and dead cells. Formed by Golgi apparatus. Called "suicide bags" as they can burst and digest the cell itself.</div>
+      </div>
+
+      <div class="org-card purple">
+        <div class="org-name">🟣 Vacuoles</div>
+        <div class="org-aka">"Storage Organelle"</div>
+        <div class="org-fn">In <strong>plant cells</strong>: one large <em>central vacuole</em> occupying up to 90% of cell volume; maintains turgor pressure. In <strong>animal cells</strong>: small and many. Store water, food, pigments, and waste.</div>
+      </div>
+
+      <div class="org-card teal">
+        <div class="org-name">🟢 Plastids</div>
+        <div class="org-aka">"Plant Cell Exclusive"</div>
+        <div class="org-fn"><strong>Chloroplasts</strong>: contain chlorophyll, site of photosynthesis. <strong>Chromoplasts</strong>: give colour to flowers/fruits. <strong>Leucoplasts</strong>: store starch, oils, proteins. Have own DNA (semi-autonomous).</div>
+      </div>
+
+    </div>
+
+    <!-- Ribosomes -->
+    <div class="def-box">
+      <strong>Ribosomes</strong> — Site of protein synthesis. Found freely in cytoplasm or attached to rough ER. Made of rRNA and proteins. Present in <em>all</em> living cells (even prokaryotes). <strong>No membrane</strong> — not bounded by membrane.
+    </div>
+
+    <div class="divider">§</div>
+
+    <!-- 6. Plant vs Animal -->
+    <h2><span class="num">06</span> Plant Cell vs Animal Cell</h2>
+
+    <table>
+      <thead>
+        <tr><th>Feature</th><th>Plant Cell</th><th>Animal Cell</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Cell wall</td><td>Present (cellulose)</td><td>Absent</td></tr>
+        <tr><td>Chloroplasts</td><td>Present</td><td>Absent</td></tr>
+        <tr><td>Vacuole</td><td>Large central vacuole</td><td>Small, numerous</td></tr>
+        <tr><td>Centrioles</td><td>Absent (except lower plants)</td><td>Present</td></tr>
+        <tr><td>Plastids</td><td>Present</td><td>Absent</td></tr>
+        <tr><td>Shape</td><td>Fixed, rectangular</td><td>Irregular, flexible</td></tr>
+        <tr><td>Lysosome</td><td>Rare</td><td>Common</td></tr>
+        <tr><td>Energy storage</td><td>Starch (in leucoplasts)</td><td>Glycogen</td></tr>
+      </tbody>
+    </table>
+
+    <div class="divider">§</div>
+
+    <!-- 7. Important Processes -->
+    <h2><span class="num">07</span> Important Processes</h2>
+
+    <h3>Osmosis</h3>
+    <p>Movement of water molecules from a region of <strong>higher water concentration</strong> (hypotonic solution) to a region of <strong>lower water concentration</strong> (hypertonic solution) through a <em>selectively permeable membrane</em>.</p>
+    <ul>
+      <li><strong>Endosmosis</strong>: water enters the cell (cell placed in hypotonic solution) → cell swells.</li>
+      <li><strong>Exosmosis</strong>: water leaves the cell (cell placed in hypertonic solution) → cell shrinks (<em>plasmolysis</em> in plants).</li>
+      <li><strong>Isotonic</strong>: same concentration — no net movement, cell remains unchanged.</li>
+    </ul>
+
+    <div class="remember">Plasmolysis = shrinkage of cytoplasm from cell wall due to exosmosis. Turgor pressure = pressure exerted by cell contents on cell wall.</div>
+
+    <h3>Diffusion</h3>
+    <p>Movement of molecules from a region of <strong>higher concentration</strong> to <strong>lower concentration</strong> without a membrane. Does not require energy (passive process). Example: exchange of O₂ and CO₂ across cell membrane.</p>
+
+    <div class="divider">§</div>
+
+    <!-- 8. Quick Review -->
+    <div class="qa-section">
+      <h3>IMPORTANT QUESTIONS (for exam/viva)</h3>
+      <ol>
+        <li>Who discovered the cell and when?</li>
+        <li>State the Cell Theory.</li>
+        <li>Why is the cell membrane called selectively permeable?</li>
+        <li>What is the difference between prokaryotic and eukaryotic cells?</li>
+        <li>Why is mitochondria called the powerhouse of the cell?</li>
+        <li>Why are lysosomes called suicide bags?</li>
+        <li>What is plasmolysis? Under what conditions does it occur?</li>
+        <li>What is the role of the nucleus in the cell?</li>
+        <li>What are plastids? Name their three types.</li>
+        <li>Differentiate between plant cell and animal cell. (Tabular form)</li>
+        <li>What is the function of the Golgi apparatus?</li>
+        <li>What is osmosis? Distinguish between endosmosis and exosmosis.</li>
+      </ol>
+    </div>
+
+    <div class="divider">§</div>
+
+    <!-- 9. Keywords -->
+    <h2><span class="num">08</span> Key Terms to Remember</h2>
+    <table>
+      <thead>
+        <tr><th>Term</th><th>Meaning</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Cytoplasm</td><td>Jelly-like fluid filling the cell; holds organelles</td></tr>
+        <tr><td>Chromatin</td><td>DNA + proteins; condenses to form chromosomes during division</td></tr>
+        <tr><td>Cristae</td><td>Folds of inner mitochondrial membrane; increases surface area</td></tr>
+        <tr><td>Cisternae</td><td>Flattened, membrane-bound sacs of Golgi apparatus</td></tr>
+        <tr><td>Thylakoids</td><td>Stacked membrane discs in chloroplast (site of light reactions)</td></tr>
+        <tr><td>Turgor pressure</td><td>Pressure exerted by cell contents against the cell wall</td></tr>
+        <tr><td>Plasmolysis</td><td>Shrinkage of protoplasm from cell wall (exosmosis)</td></tr>
+        <tr><td>Semi-autonomous</td><td>Organelles with own DNA &amp; ribosomes (mitochondria, plastids)</td></tr>
+        <tr><td>ATP</td><td>Adenosine Triphosphate — energy currency of the cell</td></tr>
+        <tr><td>rRNA</td><td>Ribosomal RNA — component of ribosomes, made in nucleolus</td></tr>
+      </tbody>
+    </table>
+
+    <div class="footer">
+      <span>Chapter 5 · The Fundamental Unit of Life</span>
+      <span class="tag">More Coming Soon!</span>
+      <span>Made by Avi</span>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /page -->
+
+</body>
+</html>
